@@ -1,44 +1,44 @@
 import java.io.*;
 import java.util.*;
+
 public class Main {
 	static int N, M;
+
 	public static void main(String[] args) throws IOException {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
 		StringTokenizer st = new StringTokenizer(br.readLine());
 		N = Integer.parseInt(st.nextToken());
 		M = Integer.parseInt(st.nextToken());
-		long []arr = new long[N];
-		long max = 0;
-		for(int i=0; i<N; i++) {
+		long[] arr = new long[N];
+		
+		for (int i = 0; i < N; i++) {
 			st = new StringTokenizer(br.readLine());
 			arr[i] = Long.parseLong(st.nextToken());
-			max = Math.max(max, arr[i]);
 		}
 		Arrays.sort(arr);
+
+		long start = 1;
+		long end = arr[N-1] * M;
+
+		long min = Long.MAX_VALUE;
 		
-		
-		long idx1 = 0;
-		long idx2 = max * M;
-		long ans = Long.MAX_VALUE;
-		
-		while(idx1 <= idx2) {
-			long mid = (idx1 + idx2) /2;
-			long sum = 0;
+		while(start <= end) {
+			long mid = start + (end - start) / 2;
+			long cnt = 0;
 			
 			for(int i=0; i<N; i++) {
-				long cnt = mid / arr[i];
-				
-				if(sum >= M) break;
-				sum += cnt;
+				cnt += (mid / arr[i]);
+				if(cnt >= M) break;
 			}
 			
-			if(sum >= M) {
-				idx2 = mid -1;
-				ans = Math.min(ans, mid);
+			if(cnt >= M) {
+				end = mid -1;
+				min = Math.min(min, mid);
+			} else {
+				start = mid + 1;
 			}
-			else idx1 = mid +1;
 		}
-		System.out.println(ans);
+		System.out.println(min);
 	}
 
 }
