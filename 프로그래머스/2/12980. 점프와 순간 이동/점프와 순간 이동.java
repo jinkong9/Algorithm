@@ -1,26 +1,18 @@
-import java.io.*;
+import java.util.*;
 
 public class Solution {
     public int solution(int n) {
         int ans = 0;
-        if (n == 1) {
-            return 1;
-        }
-        ans += 1;
-        if(n % 2 == 1) {
-            n -= 1;
-            ans += 1;
-        }
-        while(true) {
-            if(n == 1) break;
-            if(n % 2 == 1 && n != 1) {
+        int tmp = n;
+        
+        while(tmp > 0) {
+            if(tmp % 2 == 0) {
+                tmp /= 2;
+            } else {
+                tmp -= 1;
                 ans ++;
-                n -= 1;
-            } else if (n % 2 == 0) {
-                n /= 2;
             }
         }
-        
         return ans;
     }
 }
