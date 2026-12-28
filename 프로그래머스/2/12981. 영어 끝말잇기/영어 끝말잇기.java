@@ -18,7 +18,7 @@ class Solution {
                 b = i % n;
                 break;
             } else {
-                for(int j=0; j<=i; j++) {
+                for(int j=0; j<i; j++) {
                 if(i == j) continue;
                 if(words[i].equals(words[j])) {
                     System.out.println(prev + " " + now);
