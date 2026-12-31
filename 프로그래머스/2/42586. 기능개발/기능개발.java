@@ -1,31 +1,50 @@
 import java.util.*;
 
 class Solution {
-  public static int[] solution(int[] progresses, int[] speeds) {
-        Queue<Integer> q = new ArrayDeque<>();
-        int arr[] = new int[speeds.length];
-        for(int i=0; i<arr.length; i++){
-            // 프로그래머스 질문하기에 테케 추가해서 잘 생각해보기
-            arr[i] = (int)Math.ceil((100.0 - progresses[i] ) / speeds[i]);
-        }
-        int peek = arr[0];
-        int cnt = 1;
-        for(int i=1; i<arr.length; i++){
-            if(arr[i] <= peek) { 
-                cnt ++;
-            } else {
-            	q.add(cnt);
-            	peek = arr[i];
-            	cnt = 1;
-            }
-        }
-        q.add(cnt);
-        int a = q.size();
-        int answer[] = new int[a];
-        for(int i=0; i<a; i++) { 
-        	answer[i] = q.poll();
-        }
-        return answer;
+    public int[] solution(int[] progresses, int[] speeds) {
+        Queue<Integer> Q = new ArrayDeque<>();
         
+        for(int i=0; i<speeds.length; i++) {
+            int a = (100 - progresses[i]) / speeds[i];
+            int b = (100 - progresses[i]) % speeds[i];
+            
+            if(b > 0) a ++;
+            Q.offer(a);
+        }
+        
+        int prev = Q.poll();
+        int cnt = 1;
+        ArrayList<Integer> list = new ArrayList<>();
+        
+        int tmp_idx = 0;
+        
+        while(!Q.isEmpty()) {
+            tmp_idx ++;
+            int tmp = Q.peek();
+            if(tmp > prev) {
+                list.add(cnt);
+                cnt = 1;
+                prev = tmp;
+                if(tmp_idx == speeds.length -1) {
+                    list.add(cnt);
+                }
+            } else {
+                cnt ++;
+                if(tmp_idx == speeds.length -1) {
+                    list.add(cnt);
+                }
+            }
+            Q.poll();
+        }
+        
+        int[] answer = new int[list.size()];
+        int idx = 0;
+        
+        for(int i : list) {
+            answer[idx] = i;
+            idx ++;
+        }
+        
+        return answer;
     }
 }
